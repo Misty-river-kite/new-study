@@ -1,0 +1,60 @@
+{
+  "schemes": [
+    "HTTP"
+  ],
+  "swagger": "2.0",
+  "info": {
+    "description": "这是一个用于学习 swagger 的个go web项目",
+    "title": "Sum API"
+  },
+  "host": "localhost:8080",
+  "basePath": "/",
+  "paths": {
+    "/sum": {
+      "get": {
+        "tags": [
+          "math"
+        ],
+        "operationId": "sumNumbers",
+        "parameters": [
+          {
+            "type": "integer",
+            "format": "int64",
+            "x-go-name": "A",
+            "description": "第一个数字",
+            "name": "a",
+            "in": "query"
+          },
+          {
+            "type": "integer",
+            "format": "int64",
+            "x-go-name": "B",
+            "description": "第二个数字",
+            "name": "b",
+            "in": "query"
+          }
+        ]
+      }
+    }
+  },
+  "responses": {
+    "sumResponse": {
+      "description": "",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "integer",
+            "format": "int64",
+            "x-go-name": "Result"
+          }
+        }
+      },
+      "headers": {
+        "Body": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
