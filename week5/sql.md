@@ -309,3 +309,194 @@ RIGHT JOIN 表2
 ON 表1.关联字段 = 表2.关联字段
 ```
 //RIGHT JOIN会保留`表2`的所有记录，左表用NULL填充
+
+
+```sql
+UPDATE users 
+SET nickname = 'aaa'
+    email = 'aaa@example.com'
+WHERE username = 'a';
+//同时修改多个字段
+
+DELETE FROM users 
+WHERE username = 'tom';
+//删除指定字段
+
+DELETE FROM users 
+WHERE age = 18;
+//删除多个符合条件的字段
+
+DELETE FROM users ;
+//删除整张表的数据，但不删除表
+
+SELECT * FROM users;
+//查看users表中所有的记录和字段
+
+SELECT username,nickname
+FROM users;
+//查询users表中的username和nickname两个字段
+
+SELECT * FROM users
+WHERE age = 18;
+//查询年龄为18的用户
+
+SELECT * FROM users
+WHERE age BETWEEN 18 AND 25;
+//查询年龄18到25之间的
+
+SELECT * FROM users 
+WHERE age IN (18,20,22);
+//查询年龄为18,20,22的用户
+
+SELECT * FROM users 
+WHERE username LIKE 'zhang%';
+//模糊查询，查询所有以张开头的用户名
+
+SELECT * FROM users 
+WHERE email IS NULL;
+//查询邮箱为空的用户
+
+SELECT * FROM users 
+WHERE email IS NOT NULL;
+//查询邮箱不为空的用户
+
+SELECT DISTINCT age
+FROM users;
+//查询用户有哪些年龄，去除重复字段
+
+SELECT *
+FROM users 
+ORDER BY age ASC;
+//按年龄从大到小排序
+
+SELECT *
+FROM users 
+ORDER BY age DESC,id ASC;
+//先按age降序排序，如果age相同，再按id升序排序
+
+SELECT *
+FROM users 
+ORDER BY age DESC 
+LIMIT 3;
+//按年龄降序排序，取出前三条记录 -> 查询年龄排名前三的用户
+
+SELECT *
+FORM users
+LIMIT 10,10;
+//从第十条记录开始，查询十条记录
+
+SELECT 
+    username AS 用户名,
+    age AS 年龄
+FROM users;
+//给字段设置别名
+
+SELECT *
+FROM users AS u;
+//给表格设置别名
+
+SELECT COUNT(*)
+FROM users;
+//统计所有用户
+
+SELECT COUNT(email)
+FROM users;
+//查询email不为NULL的记录数量
+
+SELECT COUNT(DISTINCT age)
+FROM users;
+//统计有多少种不同的年龄
+
+CREATE TABLE produces(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    price INT NOT NULL
+);
+
+INSERT INTO produces (price)
+VALUES 
+(100),
+(200),
+(300);
+
+SELECT SUM(price)
+FROM produces;
+//求价格合
+
+SELECT SUM(price)
+FROM produces 
+WHERE price > 100;
+//求价格大于100的商品价格合
+
+SELECT 
+    COUNT(*) AS 用户总数,
+    AVG(age) AS 平均年龄,
+    MAX(age) AS 最大年龄,
+    MIN(age) AS 最小年龄
+FROM users
+WHERE age BETWEEN 18 AND 25;
+//聚合函数配合HWERE字段
+
+INSERT INTO users(username,password,age)
+VALUES 
+('zhangsan','123456',18),
+('tom','123456',21),
+('jack','123456',18);
+
+SELECT age,COUNT(*)
+FROM users 
+GROUP BY age;
+//获取不同年龄的人数
+//多个字段分组意味着这些字段的组合都相同才会被分到一组
+
+SELECT age,COUNT(*)
+FROM users 
+GROUP BY age
+HAVING COUNT(*) > 2;
+//选取年龄人数大于2的记录
+//HAVING用于筛选分组后的结果
+//WHERE只能筛选分组之前的原始结果
+
+SELECT age,COUNT(*) AS user_count
+FROM users 
+WHERE age >= 18
+GROUP BY age 
+HAVING COUNT(*) > 2;
+//查询年龄大于等于18岁的用户中，人数超过2人的年龄组
+//WHERE先筛选记录，HAVING再筛选分组
+
+INSERT INTO users (username, password, nickname, age)
+VALUES
+('user_a', '123456', '用户A', 18),
+('user_b', '123456', '用户B', 20),
+('user_c', '123456', '用户C', 21);
+
+INSERT INTO articles (title, content, author_id)
+VALUES
+('Go 学习笔记', 'Go 基础知识', 1),
+('MySQL 学习笔记', 'MySQL 基础知识', 2),
+('Gin 学习笔记', 'Gin 基础知识', 1),
+('独立用户文章', '没有对应作者', 999);
+
+
+//练习
+SELECT
+    a.title,
+    u.nickname
+FROM articles AS a
+INNER JOIN users AS u
+ON a.author_id = u.id ;
+
+SELECT
+    a.title,
+    u.nickname
+FROM articles AS a
+LEFT JOIN users AS u
+ON a.author_id = u.id;
+
+SELECT  
+    a.title,
+    u.nickname
+FROM users AS u
+RIGHT JOIN articles AS a
+ON a.author_id = u.id;
+```
